@@ -1,0 +1,7 @@
+This recipe repository (MIT licensed) provides configuration and launcher tooling to run:
+
+- Base Model: meta-models/Muse-Glimmer-1.5-30B (Apache-2.0, Meta Superintelligence Labs)
+- Quantized Weights: BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg (Apache-2.0 derivative, EXL3 4.0 bpw mcg + verbatim BF16 vision/embeddings/lm_head)
+- Speculative Drafter: meta-models/Muse-Glimmer-1.5-30B-assistant (Apache-2.0, BF16 DFlash-2 drafter)
+- Inference Engine: TensorFold native Metal 4 NAX engine (BobClawblaw/TensorFold)
+- Optional Codecs / Grammar: xgrammar (Apache-2.0), libjpeg-turbo (BSD/IJG/zlib), libwebp (BSD-3-Clause), PDFium (Apache-2.0/BSD)

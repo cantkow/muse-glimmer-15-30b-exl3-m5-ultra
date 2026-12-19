@@ -1,0 +1,55 @@
+[model]
+repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg"
+revision = "b129d01d772ef8c8a0d964e4c457ea7d75a9e9f2"
+served_name = "Muse-Glimmer-1.5-30B"
+model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
+drafter_repo = "meta-models/Muse-Glimmer-1.5-30B-assistant"
+drafter_revision = "f8417c127ef82fd30337acd210ea2a89c9f9f65c"
+
+[engine]
+# Native Apple Silicon Metal 4 NAX engine on BobClawblaw/TensorFold:
+# - Zero-copy EXL3 4.0 bpw mcg Metal 4 NAX decode/verify/prefill (fused single-rotation QKVG + GU, split-K4 O/Down,
+#   deq_f16 + 64x128x256 FP16 NAX GEMM prefill)
+# - Verbatim BF16 embeddings, lm_head, layer norms, and 50-layer ViT-G/14 perception encoder (image + video + PDF)
+# - 3:1 sliding-window (2048, RoPE 500K) / full-attention (NoPE) hybrid KV cache up to 1,048,576 native context
+# - Official DFlash-2 speculative drafter (meta-models/Muse-Glimmer-1.5-30B-assistant, 5-layer block-16)
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_branch = "feat/muse-glimmer-metal-exl3"
+tensorfold_sha = "2ccf7c4e448bf8b479401c314ffad745d84d1266"
+tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
+zig = "~/.local/bin/zig"         # Zig 0.17.0 (.zig-version in the checkout); falls back to `zig` on PATH
+binary = ""                      # optional prebuilt tensorfold-native to serve with instead of the pinned build
+lib_dir = ""                     # optional dir with prebuilt libtfgrammar/libturbojpeg/libwebpdecoder/libpdfium/libtfvideo
+build_grammar = true             # build pinned xgrammar v0.2.8 -> ../lib/libtfgrammar.dylib for JSON Schema / tools
+build_codecs = true              # when vision=true, build pinned libjpeg-turbo 3.1.4.1 & libwebp 1.6.0 into ../lib
+install_pdfium = true            # when vision_pdf=true, install pinned PDFium chromium/7725 -> ../lib/libpdfium.dylib
+
+[local]
+host = "0.0.0.0"
+port = 8888
+hf_cache = "~/.cache/huggingface"
+tf_cache = "~/.cache/tensorfold-muse-glimmer-15-30b-exl3-m5-ultra"
+
+[serve]
+profile = "chat"                 # chat (DFlash-2 speculative drafting) | reference (--no-drafts, plain target decode)
+vision = true                    # load the verbatim BF16 50-layer ViT-G/14 perception encoder (PNG/JPEG/WebP/video)
+vision_pdf = true                # enable inline PDF rendering via pinned PDFium chromium/7725
+vision_image_tokens = 4096       # max visual tokens per image (upstream model card default)
+vision_max_images = 4            # max images per request
+vision_urls = false              # set true to allow fetching public HTTPS image URLs (loopback/HTTP blocked)
+context = 1048576                # native 1M max_position_embeddings (3:1 sliding-2048/full KV = ~13 GiB/stream)
+parallel = 2                     # concurrent streams (up to 8)
+drafts = true                    # enable DFlash-2 speculative decoding (meta-models/Muse-Glimmer-1.5-30B-assistant)
+drafter = ""                     # optional local DFlash-2 directory override; empty downloads pinned drafter_repo@drafter_revision
+max_tokens = 16384               # default completion cap when clients omit max_tokens
+temperature = "1.0"              # upstream generation_config.json default
+top_p = "0.95"                   # upstream generation_config.json default
+top_k = 64                       # upstream generation_config.json default
+prompt_cache_gib = 16.0          # in-memory prefix cache budget (GiB)
+keep_warm = 86400                # keep Metal buffers wired for 24h between requests
+loop_guard = false
+dashboard = false
+api_key = "apikey"
+extra_args = ""
+extra_env = ""
+min_ram_gib = 32                 # Apple Silicon unified memory floor (M5+ with >=32 GiB; M5 Ultra 512 GB verified)
