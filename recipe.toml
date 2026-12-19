@@ -2,6 +2,7 @@
 repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg"
 revision = "b2480ded3de77a03ae06a054f95e92229fcba715"
 # Optional smaller drop-in overrides in local.toml:
+#   3.5 bpw mcg (18.87 GiB): repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3p5bpw-mcg", revision = "213350d063c0a7255f8d30c9fa04dda30dad262a"
 #   3.0 bpw mcg (17.39 GiB): repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3bpw-mcg",   revision = "470216209f3e3606a9a301ea573059412c0cdc96"
 #   2.5 bpw mcg (15.94 GiB): repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-2p5bpw-mcg", revision = "92776e23e77545b8fc3aee3f835dfee827090cbf"
 served_name = "Muse-Glimmer-1.5-30B"

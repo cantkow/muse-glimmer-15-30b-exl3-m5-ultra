@@ -1,7 +1,10 @@
 # Copy to local.toml (git-ignored) and adjust for this Mac.
 
 [model]
-# Default: EXL3 4.0 bpw mcg (20.32 GiB).
+# Default: EXL3 4.0 bpw mcg (20.32 GiB — recommended daily driver).
+# To switch to EXL3 3.5 bpw mcg (18.87 GiB):
+# repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3p5bpw-mcg"
+# revision = "213350d063c0a7255f8d30c9fa04dda30dad262a"
 # To switch to EXL3 3.0 bpw mcg (17.39 GiB):
 # repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3bpw-mcg"
 # revision = "470216209f3e3606a9a301ea573059412c0cdc96"
