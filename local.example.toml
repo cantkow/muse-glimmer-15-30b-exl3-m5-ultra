@@ -1,7 +1,10 @@
 # Copy to local.toml (git-ignored) and adjust for this Mac.
 
 [model]
-# Optional pre-staged local checkpoint directory (leave empty to use the pinned EXL3 4bpw-mcg Hugging Face snapshot):
+# Default: EXL3 4.0 bpw mcg (20.32 GiB). To switch to the smaller EXL3 3.0 bpw mcg (17.39 GiB) checkpoint:
+# repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3bpw-mcg"
+# revision = "470216209f3e3606a9a301ea573059412c0cdc96"
+# Optional pre-staged local checkpoint directory (leave empty to use the pinned Hugging Face snapshot):
 # model_dir = "/Users/xian/models/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg-metal"
 
 [engine]
