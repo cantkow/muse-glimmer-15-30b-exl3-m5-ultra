@@ -1,6 +1,6 @@
 [model]
 repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg"
-revision = "b129d01d772ef8c8a0d964e4c457ea7d75a9e9f2"
+revision = "63e28a23453c87ec1ee9ae75b04b7f555d1c059e"
 served_name = "Muse-Glimmer-1.5-30B"
 model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
 drafter_repo = "meta-models/Muse-Glimmer-1.5-30B-assistant"
@@ -13,9 +13,9 @@ drafter_revision = "f8417c127ef82fd30337acd210ea2a89c9f9f65c"
 # - Verbatim BF16 embeddings, lm_head, layer norms, and 50-layer ViT-G/14 perception encoder (image + video + PDF)
 # - 3:1 sliding-window (2048, RoPE 500K) / full-attention (NoPE) hybrid KV cache up to 1,048,576 native context
 # - Official DFlash-2 speculative drafter (meta-models/Muse-Glimmer-1.5-30B-assistant, 5-layer block-16)
-tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_repo = "https://github.com/cantkow/TensorFold.git"
 tensorfold_branch = "feat/muse-glimmer-metal-exl3"
-tensorfold_sha = "2ccf7c4e448bf8b479401c314ffad745d84d1266"
+tensorfold_sha = "f2dd68f2078829b1cf1c681247ebcd3639567e5a"
 tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"         # Zig 0.17.0 (.zig-version in the checkout); falls back to `zig` on PATH
 binary = ""                      # optional prebuilt tensorfold-native to serve with instead of the pinned build
