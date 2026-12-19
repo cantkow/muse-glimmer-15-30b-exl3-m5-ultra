@@ -1,9 +1,9 @@
 [model]
 repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-4bpw-mcg"
 revision = "b2480ded3de77a03ae06a054f95e92229fcba715"
-# Optional 3.0 bpw mcg (17.39 GiB) drop-in override in local.toml:
-#   repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3bpw-mcg"
-#   revision = "470216209f3e3606a9a301ea573059412c0cdc96"
+# Optional smaller drop-in overrides in local.toml:
+#   3.0 bpw mcg (17.39 GiB): repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-3bpw-mcg",   revision = "470216209f3e3606a9a301ea573059412c0cdc96"
+#   2.5 bpw mcg (15.94 GiB): repo = "BobClawblaw/Muse-Glimmer-1.5-30B-EXL3-2p5bpw-mcg", revision = "92776e23e77545b8fc3aee3f835dfee827090cbf"
 served_name = "Muse-Glimmer-1.5-30B"
 model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
 drafter_repo = "meta-models/Muse-Glimmer-1.5-30B-assistant"
@@ -11,14 +11,14 @@ drafter_revision = "f8417c127ef82fd30337acd210ea2a89c9f9f65c"
 
 [engine]
 # Native Apple Silicon Metal 4 NAX engine on cantkow/TensorFold:
-# - Zero-copy EXL3 3.0/4.0 bpw mcg Metal 4 NAX decode/verify/prefill (103-barrier cross-sublayer fusion,
-#   fused single-rotation QKVG + GU, sk1 O + split-K4 Down, pure-32-bit 3bpw decode, deq_f16 + swizzled 64x128x256 FP16 NAX GEMM prefill)
+# - Zero-copy EXL3 2.5/3.0/4.0 bpw mcg Metal 4 NAX decode/verify/prefill (103-barrier cross-sublayer fusion,
+#   fused single-rotation QKVG + GU, sk1 O + split-K4 Down, pure-32-bit K=2 & K=3 decode, deq_f16 + swizzled 64x128x256 FP16 NAX GEMM prefill)
 # - Verbatim BF16 embeddings, norms, and 50-layer ViT-G/14 perception encoder (image + video + PDF) + load-time 0-ULP shared Q6 NAX lm_head
 # - 3:1 sliding-window (2048, RoPE 500K) / full-attention (NoPE) hybrid KV cache up to 1,048,576 native context + Metal 4 NAX FlashAttention prefill
 # - Official DFlash-2 speculative drafter (meta-models/Muse-Glimmer-1.5-30B-assistant, load-time asymmetric Q4 NAX layers + shared Q6 NAX lm_head)
 tensorfold_repo = "https://github.com/cantkow/TensorFold.git"
 tensorfold_branch = "feat/muse-glimmer-metal-exl3"
-tensorfold_sha = "84db06e7acb6656cfc57e47ab7bce28bdbb6d451"
+tensorfold_sha = "58491d3f6a67403aea786559ae40fb5ce5db4e3a"
 tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"         # Zig 0.17.0 (.zig-version in the checkout); falls back to `zig` on PATH
 binary = ""                      # optional prebuilt tensorfold-native to serve with instead of the pinned build
